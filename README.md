@@ -133,6 +133,8 @@ Logged runs executed on CPU (Intel i5-12450H, Python 3.13, PyTorch 2.10, `seed=1
 | `verify_200_byte_adamw` | adamw | 256 | 200 | 4 × 256 | 1,522,224 | 2.1779 | 3.0047 | 47.0s |
 | `verify_200_bpe_adamw` | adamw | 2048 | 200 | 4 × 256 | 1,837,616 | 5.9422 | 2.5202 | 30.2s |
 | `verify_200_bpe_muon` | muon | 2048 | 200 | 4 × 256 | 1,837,616 | 5.3775 | 2.3199 | 63.0s |
+| `adamw_600` | adamw | 2048 | 600 | 16 × 256 | 1,837,616 | 4.6458 | 2.0669 | 306.6s |
+| `muon_600` | muon | 2048 | 600 | 16 × 256 | 1,837,616 | 3.6601 | 1.7762 | 495.9s |
 | **`final_adamw_2000`** | **adamw** | **2048** | **2000** | **16 × 256** | **1,837,616** | **3.1419** | **1.6790** | **1750.1s** |
 
 Mid-run validation checkpoints for `final_adamw_2000` (40k-char dev prefix): `1.8874` BPB @ 500 → `1.7438` @ 1000 → `1.6669` @ 1500 → **`1.6790`** @ 2000 (full dev file).
@@ -140,6 +142,8 @@ Mid-run validation checkpoints for `final_adamw_2000` (40k-char dev prefix): `1.
 ### Takeaways
 
 - **BPE vs raw bytes:** At 200 steps, BPE beats the byte tokenizer by **0.4845 BPB** (`2.5202` vs `3.0047`), even though the byte model reports lower per-token loss (`2.1779` vs `5.9422`). Cross-entropy per token isn't comparable across tokenizers, which is why evaluation uses BPB.
-- **Muon vs AdamW:** With the same seed, data, and architecture, Muon reaches **2.3199 BPB** vs AdamW's **2.5202 BPB** at 200 steps (**-0.2003 BPB**), at ~2.1× wall-clock time per step on CPU.
+- **Muon vs AdamW (200 & 600 steps):** Under identical seed, data, and architecture:
+  - At 200 steps (`batch_size=4`): Muon reaches **2.3199** vs AdamW's **2.5202 BPB** (**8.0% lower**).
+  - At 600 steps (`batch_size=16`): Muon reaches **1.7762** vs AdamW's **2.0669 BPB** (**14.1% lower**), at ~1.6× wall-clock time per step on CPU.
 - **Final model:** Scaling AdamW to the full 2,000-step budget (`batch_size=16`, `context_length=256`, 3.74 epochs) brings full dev BPB down to **1.6790**.
 - **Further experiments:** Full 2,000-step Muon run, vocab-size sweep (`1024`/`2048`/`4096`), and learning-rate sweep.

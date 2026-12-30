@@ -29,7 +29,15 @@ Trained on `data/train_corpus.txt` (7,318,592 UTF-8 bytes) to `vocab_size=2048` 
 | `verify_200_byte_adamw` | adamw | 256 | 200 | 4 | 256 | 1,522,224 | 2.1779 | 3.0047 | 47.0 |
 | `verify_200_bpe_adamw` | adamw | 2048 | 200 | 4 | 256 | 1,837,616 | 5.9422 | 2.5202 | 30.2 |
 | `verify_200_bpe_muon` | muon | 2048 | 200 | 4 | 256 | 1,837,616 | 5.3775 | 2.3199 | 63.0 |
+| `adamw_600` | adamw | 2048 | 600 | 16 | 256 | 1,837,616 | 4.6458 | 2.0669 | 306.6 |
+| `muon_600` | muon | 2048 | 600 | 16 | 256 | 1,837,616 | 3.6601 | 1.7762 | 495.9 |
 | **`final_adamw_2000`** | **adamw** | **2048** | **2000** | **16** | **256** | **1,837,616** | **3.1419** | **1.6790** | **1750.1** |
+
+### Optimizer Comparison (600 Steps, `batch_size=16`, `context_length=256`)
+
+- `adamw_600`: **2.0669** dev BPB (`final_train_loss=4.6458`, `306.6s`)
+- `muon_600`: **1.7762** dev BPB (`final_train_loss=3.6601`, `495.9s`)
+- Relative improvement: **-0.2907 BPB (14.1% lower BPB)** for Muon at 600 steps, with ~1.6× wall-clock time on CPU.
 
 ### Final 2,000-Step Run (`final_adamw_2000`)
 
