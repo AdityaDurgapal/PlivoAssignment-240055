@@ -1,0 +1,5 @@
+tag,dev_bpb,params,steps,vocab_size,context_length,batch_size,grad_accum,n_layers,n_heads,d_model,tie_embeddings,optimizer,lr,muon_lr,weight_decay,warmup_ratio,dropout,ema_decay,tokens_per_step,final_train_loss,seed,seconds
+smoke_20_bpe,2.9819,1837616,20,2048,128,4,1,4,4,176,True,adamw,0.003,,0.1,0.05,0.0,0.0,512,7.0932,1337,6.9
+verify_200_bpe_adamw,2.5202,1837616,200,2048,256,4,1,4,4,176,True,adamw,0.003,,0.1,0.05,0.0,0.0,1024,5.9422,1337,30.2
+verify_200_byte_adamw,3.0047,1522224,200,256,256,4,1,4,4,176,True,adamw,0.003,,0.1,0.05,0.0,0.0,1024,2.1779,1337,47.0
+verify_200_bpe_muon,2.3199,1837616,200,2048,256,4,1,4,4,176,True,muon,0.003,0.02,0.1,0.05,0.0,0.0,1024,5.3775,1337,63.0

@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Training caches and temporary outputs
+experiments/cache/
+*.npy
+*.tmp
+tmp_*
+
+# Checkpoints (large binary artifacts; exclude from git by default)
+artifacts/*.pt
+*.pt
